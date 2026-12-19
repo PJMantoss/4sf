@@ -26,7 +26,7 @@
                  </a>
 
                  <!-- Desktop Nav -->
-                  <nav>
+                  <nav class="" aria-label="Primary Navigation">
                     <a href="#problem">
                         Why 4SEOFix
                     </a>
@@ -53,15 +53,21 @@
 
                    <!-- Mobile Menu Button -->
                     <div>
-                        <button>
+                        <button 
+                            type="button" 
+                            id="mobile-menu-btn" 
+                            aria-expanded="false" 
+                            aria-controls="mobile-menu" 
+                            class=""
+                        >
                             <span>
                                 Open main menu
                             </span>
-                            <svg>
-                                <path />
+                            <svg id="menu-icon-open">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
                             </svg>
-                            <svg>
-                                <path />
+                            <svg id="menu-icon-close">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                             </svg>
                         </button>
                     </div>
