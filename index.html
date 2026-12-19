@@ -123,29 +123,33 @@
                         </p>
 
                         <!-- Hero Early Access Form -->
-                         <form action="">
+                         <form id="hero-waitlist-form" action="">
                             <div>
                                 <label for="">Work email address</label>
                                 <input 
                                     id="hero-email" 
-                                    name="" 
-                                    type="text" 
+                                    name="email" 
+                                    type="email" 
                                     required
                                     placeholder="Enter your work email..."
+                                    class=""
                                 >
                                 <button
                                     type="submit"
+                                    class=""
                                 >
                                     Get Early Access
                                 </button>
                             </div>
 
                             <!-- Validation / Confirmation Feedback Box -->
-                             <div></div>
+                             <div class="" role="status" aria-label="polite"></div>
                          </form>
 
                          <p>
-                            <svg></svg>
+                            <svg>
+                                <path />
+                            </svg>
                             Built for freelance web managers, boutique agencies, and growth-focused SMBs.
                          </p>
                      </div>
@@ -154,7 +158,7 @@
                       <div>
                         <div>
                             <!-- Browser / App Top Bar -->
-                             <div>
+                            <div>
                                 <div>
                                     <span></span>
                                     <span></span>
@@ -163,6 +167,10 @@
                                         app.4seofix.com/audit/acme-dental.com
                                     </span>
                                 </div>
+                                <span>
+                                    Live Sample
+                                </span>
+                            </div>
 
                                 <!-- Dashboard Summary Header -->
                                  <div>
@@ -191,8 +199,8 @@
                                     </div>
 
                                     <!-- Interactive Pillar Filter Buttons -->
-                                     <div>
-                                        <button>
+                                     <div class="" role="tablist" aria-label="Sample Audit Pillar Scores">
+                                        <button type="button" id="mock-tab-technical">
                                             <div>
                                                 <span>
                                                     Technical
@@ -206,7 +214,7 @@
                                             </div>
                                         </button>
 
-                                         <button>
+                                         <button type="button" id="mock-tab-onpage">
                                             <div>
                                                 <span>
                                                     On-Page
@@ -220,7 +228,7 @@
                                             </div>
                                         </button>
 
-                                        <button>
+                                        <button type="button" id="mock-tab-offpage">
                                             <div>
                                                 <span>
                                                     Off-Page SEO
@@ -234,7 +242,7 @@
                                             </div>
                                         </button>
 
-                                         <button>
+                                         <button type="button" id="mock-tab-local">
                                             <div>
                                                 <span>
                                                     Local SEO
@@ -253,19 +261,19 @@
                                  <!-- Dynamic AI Fix Roadmap Content -->
                                   <div>
                                         <div>
-                                            <span>
+                                            <span id="mockup-roadmap-label">
                                                 AI Prioritized Fix Roadmap • Technical SEO
                                             </span>
                                             <span>
                                                 Click pillars above to inspect
                                             </span>
                                         </div>
-                                        <div>
+                                        <div id="mockup-fix-list">
                                             <!-- Populated by JS on load & click -->
                                         </div>
                                   </div>
                              </div>
-                        </div>
+                        
                       </div>
                 </div>
             </div>
