@@ -349,7 +349,8 @@
          </section>
 
          <!-- 4. THE 4 SEO PILLARS SECTION (INTERACTIVE TABS + FULL OVERVIEW) -->
-          <section>
+          <section id="pillars">
+            <div></div>
             <div>
                 <p>
                     Unified Coverage
@@ -365,10 +366,21 @@
 
             <!-- Interactive Pillar Selector Tabs -->
             <div>
-                <button>
+                <button
+                    id="pillar-btn-technical"
+                    type="button"
+                    role="tab"
+                    aria-selected="true"
+                >
                     1. Technical SEO
                 </button>
-                <button>
+
+                <button
+                    id="pillar-btn-onpage"
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                >
                     2. On-Page SEO
                 </button>
                 <button>
