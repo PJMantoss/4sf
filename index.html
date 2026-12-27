@@ -1101,9 +1101,207 @@
 
         <!-- VANILLA JAVASCRIPT INTERACTIVITY -->
         <script>
-                // 1. Mobile Navigation Toggle
-                // 2. Interactive Hero Dashboard Mockup Data
-                const mockupData = {};
+
+            // 1. Mobile Navigation Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('menu-icon-open');
+            const iconClose = document.getElementById('menu-icon-close');
+
+            function closeMobileMenu() {
+                mobileMenu.classList.add('hidden');
+                iconOpen.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            }
+
+            mobileMenuBtn.addEventListener('click', () => {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                    if (isHidden) {
+                        mobileMenu.classList.remove('hidden');
+                        iconOpen.classList.add('hidden');
+                        iconClose.classList.remove('hidden');
+                        mobileMenuBtn.setAttribute('aria-expanded', 'true');
+                    } else {
+                        closeMobileMenu();
+                    }
+                });
+
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', closeMobileMenu);
+            });
+
+            // 2. Interactive Hero Dashboard Mockup Data
+            const mockupData = {
+      technical: {
+        label: 'AI Prioritized Fix Roadmap • Technical SEO',
+        fixes: [
+          {
+            priority: 'High Impact',
+            badgeClass: 'bg-rose-50 text-rose-700 border-rose-200',
+            title: 'Eliminate Render-Blocking Scripts on /services/implants',
+            detail: 'Defer 3 third-party booking scripts to improve mobile LCP from 4.1s to ~1.9s.'
+          },
+          {
+            priority: 'Medium Impact',
+            badgeClass: 'bg-amber-50 text-amber-700 border-amber-200',
+            title: 'Resolve 4 Orphaned Pages Missing from sitemap.xml',
+            detail: 'Add high-converting treatment subpages to your primary XML sitemap and resubmit in GSC.'
+          }
+        ]
+      },
+      onpage: {
+        label: 'AI Prioritized Fix Roadmap • On-Page SEO',
+        fixes: [
+          {
+            priority: 'High Impact',
+            badgeClass: 'bg-rose-50 text-rose-700 border-rose-200',
+            title: 'Add FAQPage Schema & Target Long-Tail Queries on Homepage',
+            detail: 'GSC shows 1,400+ monthly impressions for "emergency dentist cost" with zero H2 coverage.'
+          },
+          {
+            priority: 'Quick Win',
+            badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+            title: 'Strengthen Internal Anchor Text Across 6 Blog Posts',
+            detail: 'Replace generic "click here" links with descriptive service anchors pointing to /root-canal.'
+          }
+        ]
+      },
+      offpage: {
+        label: 'AI Prioritized Fix Roadmap • Off-Page SEO',
+        fixes: [
+          {
+            priority: 'High Impact',
+            badgeClass: 'bg-rose-50 text-rose-700 border-rose-200',
+            title: 'Close Referring Domain Gap on Top 3 Local Healthcare Directories',
+            detail: 'Top 2 local SERP competitors hold listings on Healthgrades & Zocdoc that your domain lacks.'
+          },
+          {
+            priority: 'Medium Impact',
+            badgeClass: 'bg-amber-50 text-amber-700 border-amber-200',
+            title: 'Pitch Local Community Sponsorship Digital PR Angle',
+            detail: 'AI-drafted outreach template ready for 5 regional chamber & wellness blogs.'
+          }
+        ]
+      },
+      local: {
+        label: 'AI Prioritized Fix Roadmap • Local SEO',
+        fixes: [
+          {
+            priority: 'Quick Win',
+            badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+            title: 'Add 4 Missing Secondary Service Categories to GBP',
+            detail: 'Adding "Cosmetic Dentist" & "Emergency Dental Service" aligns profile with top map-pack peers.'
+          },
+          {
+            priority: 'Maintenance',
+            badgeClass: 'bg-slate-100 text-slate-700 border-slate-200',
+            title: 'Standardize Suite # Formatting Across 2 Citations',
+            detail: 'Update Yelp and Bing Places to match exact Google Business Profile street address format.'
+          }
+        ]
+      }
+    };
+
+    function selectMockupPillar(pillarKey) {
+      // Update active tab styling
+      document.querySelectorAll('.mock-tab').forEach(btn => {
+        btn.classList.remove('border-2', 'border-indigo-600', 'bg-indigo-50/70');
+        btn.classList.add('border', 'border-slate-200', 'bg-white');
+      });
+      const activeBtn = document.getElementById(`mock-tab-${pillarKey}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('border', 'border-slate-200', 'bg-white');
+        activeBtn.classList.add('border-2', 'border-indigo-600', 'bg-indigo-50/70');
+      }
+
+      // Render fix items
+      const data = mockupData[pillarKey];
+      document.getElementById('mockup-roadmap-label').textContent = data.label;
+      const listEl = document.getElementById('mockup-fix-list');
+      listEl.innerHTML = data.fixes.map(fix => `
+        <div class="p-3.5 rounded-xl border border-slate-200/90 bg-slate-50/60 hover:bg-white transition-colors">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-xs font-bold text-slate-900">${fix.title}</span>
+            <span class="shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-md border ${fix.badgeClass}">
+              ${fix.priority}
+            </span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">${fix.detail}</p>
+        </div>
+      `).join('');
+    }
+
+    // Initialize default mockup state
+    selectMockupPillar('technical');
+
+    // 3. Interactive "The 4 SEO Pillars" Section Tabs
+    const pillarDetails = {
+      technical: {
+        number: 'Pillar 01 of 04',
+        title: 'Technical SEO',
+        tagline: 'Ensure search engines can crawl, render, and index your site fast—without bottlenecks.',
+        auditItems: [
+          'Core Web Vitals (LCP, INP, CLS) & mobile speed diagnostics',
+          'Crawlability, robots.txt rules, and XML sitemap coverage',
+          'Indexability status, canonical tags, and redirect chains',
+          'Broken internal/external links, HTTPS security, and status codes'
+        ],
+        aiOutputs: [
+          'Plain-English root-cause explanations instead of cryptic server codes',
+          'Fixes ranked strictly by crawl and ranking impact',
+          'Copy-ready directives for developers or WordPress/Elementor site managers'
+        ]
+      },
+      onpage: {
+        number: 'Pillar 02 of 04',
+        title: 'On-Page SEO',
+        tagline: 'Align every landing page with real search intent, clean structure, and strong internal links.',
+        auditItems: [
+          'Search query & keyword gap analysis via Google Search Console',
+          'Content quality, topical depth, and E-E-A-T structure checks',
+          'Internal linking architecture and orphan page detection',
+          'Title tags, meta descriptions, H1–H6 hierarchy, and JSON-LD Schema'
+        ],
+        aiOutputs: [
+          'Page-by-page optimization briefs based on actual impression data',
+          'Specific internal link source-to-target recommendations with anchor text',
+          'Copy-ready title tags, meta descriptions, and structured data snippets'
+        ]
+      },
+      offpage: {
+        number: 'Pillar 03 of 04',
+        title: 'Off-Page SEO',
+        tagline: 'Build credible domain authority and close backlink gaps against page-one competitors.',
+        auditItems: [
+          'Backlink profile health, referring domain growth, and anchor distribution',
+          'Toxic or spammy referring link detection for risk monitoring',
+          'Competitor link-gap comparison against top-ranking SERP rivals',
+          'Digital PR, guest posting, and brand mention visibility signals'
+        ],
+        aiOutputs: [
+          'Prioritized list of high-relevance authority domains to target first',
+          'Custom digital PR angles and guest-post pitch frameworks',
+          'Step-by-step monthly authority-building checklists'
+        ]
+      },
+      local: {
+        number: 'Pillar 04 of 04',
+        title: 'Local SEO',
+        tagline: 'Capture high-intent regional customers across Google Maps and local search packs.',
+        auditItems: [
+          'Google Business Profile (GdBP) completeness, categories, and service areas',
+          'Local map-pack visibility across target city/suburb keywords',
+          'NAP (Name, Address, Phone) consistency across core local citations',
+          'Customer review velocity, sentiment patterns, and response gaps'
+        ],
+        aiOutputs: [
+          'Step-by-step Google Business Profile optimization checklist',
+          'Exact list of inconsistent or missing local directory citations to fix',
+          'Localized landing page and review-generation action plans'
+        ]
+      }
+    };
 
                 function selectMockupPillar(pillarKey){};
 
