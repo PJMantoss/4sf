@@ -1380,7 +1380,10 @@
                 };
 
                 function selectPlanAndScroll(planName){
-                    
+                    selectedPlanInterest = planName;
+                    const heroInput = document.getElementById('hero-email');
+                    heroInput.placeholder = `Enter email for ${planName} early access...`;
+                    focusHeroWaitlist();
                 }
 
                 // Persist locally so user feedback feels real & resilient
