@@ -78,6 +78,7 @@
                                 class="inline-flex items-center justify-center px-4 py-2.5 text-sm 
                                 font-semibold text-white bg-indigo-600 rounded-xl hover:bg-indigo-700 
                                 shadow-sm hover:shadow transition-all cursor-pointer"
+                                onclick="focusHeroWaitlist()"
                             >
                                 Join Early Access
                             </button>
@@ -166,6 +167,7 @@
                     <button 
                         type="button"
                         class="w-full px-4 py-3 text-center text-sm font-semibold text-white bg-indigo-600 rounded-xl hover:bg-indigo-700 shadow-sm"
+                        onclick="closeMobileMenu(); focusHeroWaitlist();"
                     >
                         Join Early Access
                     </button>
@@ -299,6 +301,7 @@
                                         >
                                             <button 
                                                 type="button" 
+                                                onclick="selectMockupPillar('technical')"
                                                 id="mock-tab-technical"
                                                 class="mock-tab text-left p-2.5 rounded-xl border-2 border-indigo-600 bg-indigo-50/70 transition-all cursor-pointer"
                                             >
@@ -316,7 +319,9 @@
                                             </button>
 
                                             <button 
-                                                type="button" id="mock-tab-onpage"
+                                                type="button"
+                                                onclick="selectMockupPillar('onpage')"
+                                                id="mock-tab-onpage"
                                                 class="mock-tab text-left p-2.5 rounded-xl border border-slate-200 bg-white hover:border-indigo-300 transition-all cursor-pointer"
                                             >
                                                 <div class="flex items-center justify-between">
@@ -333,7 +338,9 @@
                                             </button>
 
                                             <button 
-                                                type="button" id="mock-tab-offpage"
+                                                type="button" 
+                                                onclick="selectMockupPillar('offpage')" 
+                                                id="mock-tab-offpage"
                                                 class="mock-tab text-left p-2.5 rounded-xl border border-slate-200 bg-white hover:border-indigo-300 transition-all cursor-pointer"
                                             >
                                                 <div class="flex items-center justify-between">
@@ -350,7 +357,9 @@
                                             </button>
 
                                             <button 
-                                                type="button" id="mock-tab-local"
+                                                type="button" 
+                                                onclick="selectMockupPillar('local')" 
+                                                id="mock-tab-local"
                                                 class="mock-tab text-left p-2.5 rounded-xl border border-slate-200 bg-white hover:border-indigo-300 transition-all cursor-pointer"
                                             >
                                                 <div class="flex items-center justify-between">
@@ -496,13 +505,14 @@
 
                     <!-- Interactive Pillar Selector Tabs -->
                     <div
+                        class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-10"
                         role="tablist"
                         aria-label="The Four SEO Pillars"
-                        class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-10"
                     >
                         <button
-                            id="pillar-btn-technical"
                             type="button"
+                            onclick="switchPillarTab('technical')"
+                            id="pillar-btn-technical"
                             role="tab"
                             aria-selected="true"
                             class="pillar-tab-btn px-5 py-3 rounded-xl text-sm font-semibold bg-indigo-600 
@@ -512,8 +522,9 @@
                         </button>
 
                         <button
-                            id="pillar-btn-onpage"
                             type="button"
+                            onclick="switchPillarTab('onpage')"
+                            id="pillar-btn-onpage"
                             role="tab"
                             aria-selected="false"
                             class="pillar-tab-btn px-5 py-3 rounded-xl text-sm font-semibold bg-white 
@@ -523,8 +534,9 @@
                         </button>
 
                         <button
-                            id="pillar-btn-offpage"
                             type="button"
+                            onclick="switchPillarTab('offpage')"
+                            id="pillar-btn-offpage"
                             role="tab"
                             aria-selected="false"
                             class="pillar-tab-btn px-5 py-3 rounded-xl text-sm font-semibold bg-white 
@@ -534,8 +546,9 @@
                         </button>
 
                         <button
-                            id="pillar-btn-local"
                             type="button"
+                            onclick="switchPillarTab('local')"
+                            id="pillar-btn-local"
                             role="tab"
                             aria-selected="false"
                             class="pillar-tab-btn px-5 py-3 rounded-xl text-sm font-semibold bg-white 
@@ -554,7 +567,10 @@
 
                     <!-- Quick Reference 4-Pillar Summary Grid -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                        <div class="bg-white p-5 rounded-xl border border-slate-200/80 hover:border-indigo-400 cursor-pointer transition-all">
+                        <div 
+                            onclick="switchPillarTab('technical')"
+                            class="bg-white p-5 rounded-xl border border-slate-200/80 hover:border-indigo-400 cursor-pointer transition-all"
+                        >
                             <span class="text-xs font-bold text-indigo-600 uppercase">
                                 Pillar 01
                             </span>
@@ -564,7 +580,10 @@
                             </p>
                         </div>
 
-                        <div class="bg-white p-5 rounded-xl border border-slate-200/80 hover:border-indigo-400 cursor-pointer transition-all">
+                        <div 
+                            onclick="switchPillarTab('onpage')"
+                            class="bg-white p-5 rounded-xl border border-slate-200/80 hover:border-indigo-400 cursor-pointer transition-all"
+                        >
                             <span class="text-xs font-bold text-indigo-600 uppercase">
                                 Pillar 02
                             </span>
@@ -576,7 +595,10 @@
                             </p>
                         </div>
 
-                        <div class="bg-white p-5 rounded-xl border border-slate-200/80 hover:border-indigo-400 cursor-pointer transition-all">
+                        <div 
+                            onclick="switchPillarTab('offpage')" 
+                            class="bg-white p-5 rounded-xl border border-slate-200/80 hover:border-indigo-400 cursor-pointer transition-all"
+                        >
                             <span class="text-xs font-bold text-indigo-600 uppercase">
                                 Pillar 03
                             </span>
@@ -590,7 +612,10 @@
                             </p>
                         </div>
 
-                        <div class="bg-white p-5 rounded-xl border border-slate-200/80 hover:border-indigo-400 cursor-pointer transition-all">
+                        <div 
+                            onclick="switchPillarTab('local')" 
+                            class="bg-white p-5 rounded-xl border border-slate-200/80 hover:border-indigo-400 cursor-pointer transition-all"
+                        >
                             <span class="text-xs font-bold text-indigo-600 uppercase">
                                 Pillar 04
                             </span>
@@ -765,6 +790,7 @@
                                 </div>
                                 <button 
                                     type="button"
+                                    onclick="selectPlanAndScroll('Starter ($29/mo)')"
                                     class="w-full py-3 px-4 rounded-xl text-sm 
                                     font-semibold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 transition-colors cursor-pointer"
                                 >
@@ -834,6 +860,7 @@
                                 </div>
                                 <button 
                                     type="button"
+                                    onclick="selectPlanAndScroll('Pro ($79/mo)')"
                                     class="w-full py-3.5 px-4 rounded-xl text-sm font-semibold text-white 
                                     bg-indigo-600 hover:bg-indigo-500 shadow-sm transition-colors cursor-pointer"
                                 >
@@ -900,6 +927,7 @@
                                 </div>
                                 <button
                                     type="button"
+                                    onclick="selectPlanAndScroll('Agency ($199/mo)')"
                                     class="w-full py-3 px-4 rounded-xl text-sm font-semibold 
                                     text-indigo-600 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 transition-colors cursor-pointer"
                                 >
@@ -1044,12 +1072,14 @@
                         </a>
                         <button 
                             type="button"
+                            onclick="openLegalModal('privacy')"
                             class="hover:text-white transition-colors cursor-pointer"
                         >
                             Privacy Policy
                         </button>
                         <button 
                             type="button"
+                            onclick="openLegalModal('terms')"
                             class="hover:text-white transition-colors cursor-pointer"
                         >
                             Terms of Service
@@ -1057,13 +1087,13 @@
                     </nav>
                 </div>
 
-                <div>
+                <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
                     <p>
                         © 2026 4SEOFix (4seofix.com). All rights reserved.
                     </p>
                     <p>
                         Contact: 
-                        <a href="mailto:pj@4seofix.com">
+                        <a href="mailto:pj@4seofix.com" class="text-slate-300 hover:text-indigo-400 underline underline-offset-2">
                             pj@4seofix.com
                         </a>
                     </p>
@@ -1072,22 +1102,43 @@
         </footer>
 
         <!-- LEGAL MODAL POPUP (PRIVACY POLICY & TERMS OF SERVICE) -->
-        <div id="legal-mode" aria-labelledby="legal-modal-title" role="dialog" aria-modal="true">
-            <div>
+        <div 
+            id="legal-modal" 
+            class="hidden fixed inset-0 z-50 overflow-y-auto" 
+            aria-labelledby="legal-modal-title" 
+            role="dialog" 
+            aria-modal="true"
+        >
+            <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:p-0">
                 <!-- Backdrop -->
-                <div aria-hidden="true"></div>
+                <div 
+                    onclick="closeLegalModal()" 
+                    class="fixed inset-0 bg-slate-900/75 backdrop-blur-xs transition-opacity" 
+                    aria-hidden="true"></div>
                 <!-- Modal Panel -->
-                <div>
-                    <div>
-                        <h3></h3>
-                        <button>
-                            <svg>
-                                <path />
+                <div class="relative inline-block w-full max-w-2xl p-6 sm:p-8 my-8 overflow-hidden 
+                    text-left align-middle transition-all transform bg-white shadow-2xl rounded-2xl border border-slate-200"
+                >
+                    <div class="flex items-center justify-between pb-4 border-b border-slate-200">
+                        <h3 id="legal-modal-title" class="text-xl font-bold text-slate-900">
+                            Privacy Policy
+                        </h3>
+                        <button
+                            type="button" 
+                            onclick="closeLegalModal()" 
+                            class="p-2 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 cursor-pointer" 
+                            aria-label="Close modal"
+                        >
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                             </svg>
                         </button>
                     </div>
 
-                    <div id="legal-modal-body">
+                    <div 
+                        id="legal-modal-body" 
+                        class="mt-4 max-h-[60vh] overflow-y-auto pr-2 space-y-4 text-sm text-slate-600 leading-relaxed"
+                    >
                         <!-- Populated dynamically -->
                     </div>
                     <div>
@@ -1304,68 +1355,65 @@
             };
 
             function switchPillarTab(key){
-                document.querySelectorAll('.pillar-tab-btn').forEach(btn => {})
-            }
-
-                function selectMockupPillar(pillarKey){
+                document.querySelectorAll('.pillar-tab-btn').forEach(btn => {
                     btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
                     btn.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
                     btn.setAttribute('aria-selected', 'false');
+                });
 
-                    const activeBtn = document.getElementById(`pillar-btn-${key}`);
-                    if(activeBtn){
-                        activeBtn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
-                        activeBtn.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
-                        activeBtn.classList.add('aria-selected', 'true');
+                const activeBtn = document.getElementById(`pillar-btn-${key}`);
+                if (activeBtn) {
+                    activeBtn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+                    activeBtn.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+                    activeBtn.setAttribute('aria-selected', 'true');
+                }
 
-                    }
+                const p = pillarDetails[key];
+                const container = document.getElementById('pillar-detail-container');
+                container.innerHTML = `
+                    <div>
+                    <span class="inline-block text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full mb-3">
+                        ${p.number}
+                    </span>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">${p.title}</h3>
+                    <p class="text-slate-600 text-base leading-relaxed mb-6">${p.tagline}</p>
+                    
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">What 4SEOFix Audits</h4>
+                    <ul class="space-y-3">
+                        ${p.auditItems.map(item => `
+                        <li class="flex items-start gap-2.5 text-sm sm:text-base text-slate-700">
+                            <svg class="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span>${item}</span>
+                        </li>
+                        `).join('')}
+                    </ul>
+                    </div>
 
-                    const p = pillarDetails[key];
-                    const container = document.getElementById('pillar-detail-container');
-                    container.innerHTML = `
-                        <div>
-                            <span class="inline-block text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full mb-3">
-                                ${p.number}
-                            </span>
-                            <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">${p.title}</h3>
-                            <p class="text-slate-600 text-base leading-relaxed mb-6">${p.tagline}</p>
-                            
-                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">What 4SEOFix Audits</h4>
-                            <ul class="space-y-3">
-                                ${p.auditItems.map(item => `
-                                <li class="flex items-start gap-2.5 text-sm sm:text-base text-slate-700">
-                                    <svg class="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                                    </svg>
-                                    <span>${item}</span>
-                                </li>
-                                `).join('')}
-                            </ul>
-                            </div>
-
-                            <div class="bg-slate-50 rounded-2xl p-6 sm:p-7 border border-slate-200/90">
-                            <div class="flex items-center gap-2.5 mb-4">
-                                <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center">
-                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                                </svg>
-                                </div>
-                                <h4 class="text-base font-bold text-slate-900">AI Fix-Strategy Output</h4>
-                            </div>
-                            <p class="text-xs text-slate-500 mb-4">
-                                Instead of dumping raw CSV exports, 4SEOFix translates ${p.title} findings into client-ready actions:
-                            </p>
-                            <ul class="space-y-3">
-                                ${p.aiOutputs.map(out => `
-                                <li class="p-3.5 bg-white rounded-xl border border-slate-200/80 text-sm text-slate-800 font-medium flex items-start gap-2.5 shadow-2xs">
-                                    <span class="text-indigo-600 font-bold">→</span>
-                                    <span>${out}</span>
-                                </li>
-                                `).join('')}
-                            </ul>
+                    <div class="bg-slate-50 rounded-2xl p-6 sm:p-7 border border-slate-200/90">
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
                         </div>
-                    `;
-                };
+                        <h4 class="text-base font-bold text-slate-900">AI Fix-Strategy Output</h4>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-4">
+                        Instead of dumping raw CSV exports, 4SEOFix translates ${p.title} findings into client-ready actions:
+                    </p>
+                    <ul class="space-y-3">
+                        ${p.aiOutputs.map(out => `
+                        <li class="p-3.5 bg-white rounded-xl border border-slate-200/80 text-sm text-slate-800 font-medium flex items-start gap-2.5 shadow-2xs">
+                            <span class="text-indigo-600 font-bold">→</span>
+                            <span>${out}</span>
+                        </li>
+                        `).join('')}
+                    </ul>
+                    </div>
+                `;
+            }
 
                 // Initialize default pillar tab
                 switchPillarTab('technical');
