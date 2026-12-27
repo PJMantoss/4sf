@@ -1367,14 +1367,15 @@
                     `;
                 };
 
-                // Initialize default mockup state
-
-                // 3. Interactive "The 4 SEO Pillars" Section Tabs
-
                 // Initialize default pillar tab
+                switchPillarTab('technical');
 
                 // 4. Waitlist Form Handling, Validation & Plan Selection
                 let selectedPlanInterest = null;
+
+                function focusHeroWaitlist(){
+                    const heroInput = document.getElementById('hero-email');
+                };
 
                 // Persist locally so user feedback feels real & resilient
 
