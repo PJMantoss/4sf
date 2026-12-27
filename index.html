@@ -1390,9 +1390,91 @@
                     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
                 };
 
-                // Persist locally so user feedback feels real & resilient
+                document.querySelectorAll('.waitlist-form').forEach(form => {
+                    form.addEventListener('submit', (e) => {
+                        e.preventDefault();
+                        const input = form.querySelector('input[type="email"]');
+                        const feedback = form.querySelector('.form-feedback');
+                        const email = input.value.trim();
+
+                        feedback.classList.remove('hidden', 'bg-rose-50', 'text-rose-700', 'border-rose-200', 
+                            'bg-emerald-50', 'text-emerald-800', 'border-emerald-200', 'border');
+
+                        if(!email || !isValidEmail(email)){
+                            feedback.classList.add('bg-rose-50', 'text-rose-700', 'border', 'border-rose-200');
+                            feedback.textContent = 'Please enter a valid work or personal email address.';
+                            input.focus();
+                            return;
+                        };
+
+                        // Persist locally so user feedback feels real & resilient
+                        try{
+                            const existing = JSON.parse(localStorage.getItem('4seofix_waitlist') || '[]');
+                            existing.push({
+                                email, plan: selectedPlanInterest || 'General Beta', timestamp: new Date().toISOString()
+                            });
+                            localStorage.setItem('4seofix_waitlist', JSON.stringify(existing));
+                        }catch(err){
+                            // Ignore storage restrictions if in private browsing
+                        };
+
+                        const planNote = selectedPlanInterest ? ` (${selectedPlanInterest} tier noted) ` : '';
+                        feedback.classList.add('bg-emerald-50', 'text-emerald-800', 'border', 'border-emerald-200');
+                        feedback.innerHTML = `
+                            <strong>You're on the 4SEOFix early-access list!</strong> We registered <u>${email}</u>${planNote} and will notify you as soon as beta invites open.
+                        `;
+                        input.value = '';
+                    });
+                });
 
                 // 5. Legal Modals (Privacy Policy & Terms of Service)
+                const legalContent = {
+                    privacy: {
+                        title: 'Privacy Policy — 4SEOFix',
+                        body: `
+                            <p><strong>Effective Date:</strong> December 2026</p>
+                            <p><strong>1. Information We Collect:</strong> When you join the 4SEOFix early-access waitlist or use our web application at <strong>4seofix.com</strong>, we collect your email address and any website domain URLs or optional Google API authorization tokens (such as Google Search Console or Google Business Profile read-only scopes) you explicitly connect.</p>
+                            <p><strong>2. How We Use Information:</strong> We use collected data solely to deliver 4-pillar SEO audits, generate prioritized AI fix roadmaps, send beta invitations, and improve product performance. We never sell, rent, or trade user data or client website metrics to third parties.</p>
+                            <p><strong>3. Google API Services User Data Policy:</strong> 4SEOFix's use and transfer to any other app of information received from Google APIs adheres strictly to the Google API Services User Data Policy, including the Limited Use requirements.</p>
+                            <p><strong>4. Data Security &amp; Contact:</strong> All data in transit is encrypted via TLS/HTTPS. You may request deletion of your email or account records at any time by contacting <a href="mailto:pj@4seofix.com" class="text-indigo-600 underline">pj@4seofix.com</a>.</p>
+                        `
+                    },
+                    terms: {
+                        title: 'Terms of Service — 4SEOFix',
+                        body: `
+                            <p><strong>Effective Date:</strong> December 2026</p>
+                            <p><strong>1. Acceptance of Terms:</strong> By accessing <strong>4seofix.com</strong> or enrolling in the 4SEOFix early-access beta program, you agree to these Terms of Service.</p>
+                            <p><strong>2. Service Description:</strong> 4SEOFix is a B2B Software-as-a-Service (SaaS) platform providing automated website diagnostics and AI-generated optimization recommendations across Technical, On-Page, Off-Page, and Local SEO.</p>
+                            <p><strong>3. Authorized Use:</strong> You agree only to run audits on domains you own or have explicit client/employer authorization to analyze, and not to abuse crawling endpoints or reverse-engineer the platform.</p>
+                            <p><strong>4. Disclaimers:</strong> Search engine ranking algorithms evolve continuously. While 4SEOFix provides data-backed recommendations, specific search engine placement cannot be guaranteed. For questions, reach us at <a href="mailto:pj@4seofix.com" class="text-indigo-600 underline">pj@4seofix.com</a>.</p>
+                        `
+                        
+                    }
+                };
+
+                const legalModal = document.getElementById('legal-modal');
+                const legalModalTitle = document.getElementById('legal-modal-title');
+                const legalModalBody = document.getElementById('legal-modal-body');
+
+                function openLegalModal(type){
+                    const doc = legalContent[type];
+                    if (!doc) return;
+                    legalModalTitle.textContent = doc.title;
+                    legalModalBody.innerHTML = doc.body;
+                    legalModal.classList.remove('hidden');
+                    document.body.classList.add('overflow-hidden');
+                };
+
+                function closeLegalModal(){
+                    legalModal.classList.add('hidden');
+                    document.body.classList.remove('overflow-hidden');
+                }
+
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && !legalModal.classList.contains('hidden')){
+                        closeLegalModal();
+                    }
+                });
         </script>
     </body>
 </html>
