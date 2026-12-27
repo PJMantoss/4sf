@@ -1375,6 +1375,8 @@
 
                 function focusHeroWaitlist(){
                     const heroInput = document.getElementById('hero-email');
+                    heroInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    setTimeout(() => heroInput.focus(), 400);
                 };
 
                 // Persist locally so user feedback feels real & resilient
