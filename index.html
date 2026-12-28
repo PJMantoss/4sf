@@ -1438,6 +1438,49 @@
                     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
                 };
 
+                // Form Handler
+                document.querySelectorAll('form').forEach(form => {
+                    form.addEventListener('submit', async (e) => {
+                        e.preventDefault();
+                        const emailInput = form.querySelector('input[type="email"]');
+                        const button = form.querySelector('button[type="submit"]');
+                        const email = emailInput.value.trim();
+
+                        if (!email) return;
+
+                        const originalText = button.textContent;
+                        button.textContent = 'Sending...';
+                        button.disabled = true;
+
+                        const formData = new FormData();
+                        formData.append('email', email);
+                        // Uses the selected pricing tier if one was clicked, otherwise defaults to General Waitlist
+                        formData.append('plan', window.selectedPlan || 'General Waitlist');
+
+                        try {
+                        const response = await fetch('waitlist.php', {
+                            method: 'POST',
+                            body: formData
+                        });
+                        const result = await response.json();
+
+                        if (result.success) {
+                            emailInput.value = '';
+                            alert('You are on the list! Check your inbox soon for your beta invite.');
+                        } else {
+                            alert(result.message || 'Something went wrong. Please try again.');
+                        }
+                        } catch (err) {
+                            alert('Network error. Please email info@4seofix.com directly.');
+                        } finally {
+                            button.textContent = originalText;
+                            button.disabled = false;
+                        }
+                    });
+                });
+
+                /*
+
                 document.querySelectorAll('.waitlist-form').forEach(form => {
                     form.addEventListener('submit', (e) => {
                         e.preventDefault();
@@ -1474,6 +1517,7 @@
                         input.value = '';
                     });
                 });
+                */
 
                 // 5. Legal Modals (Privacy Policy & Terms of Service)
                 const legalContent = {
